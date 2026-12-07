@@ -23,12 +23,8 @@ function readToken(header: string | undefined): TokenClaims | null {
   if (!header?.startsWith('Bearer ')) return null;
   const token = header.slice('Bearer '.length);
   try {
-    return jwt.verify(token, JWT_SECRET) as TokenClaims;
+    return jwt.verify(token, JWT_SECRET, { algorithms: ['HS256'] }) as TokenClaims;
   } catch {
-    // Local tokens minted by older CLI builds are unsigned; keep them working outside production.
-    if (process.env.NODE_ENV !== 'production') {
-      return jwt.decode(token) as TokenClaims | null;
-    }
     return null;
   }
 }
