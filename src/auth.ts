@@ -2,7 +2,17 @@ import type { NextFunction, Request, Response } from 'express';
 import jwt from 'jsonwebtoken';
 import type { User } from './types.js';
 
-const JWT_SECRET = process.env.JWT_SECRET ?? 'fairshare-dev-secret';
+const MIN_SECRET_BYTES = 32;
+
+function loadJwtSecret(): string {
+  const secret = process.env.JWT_SECRET;
+  if (!secret || Buffer.byteLength(secret, 'utf8') < MIN_SECRET_BYTES) {
+    throw new Error(`JWT_SECRET must be set to at least ${MIN_SECRET_BYTES} bytes`);
+  }
+  return secret;
+}
+
+const JWT_SECRET = loadJwtSecret();
 
 export interface TokenClaims {
   sub: string;
