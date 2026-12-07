@@ -12,5 +12,5 @@ npm run lint && npm run typecheck && npm test
 Endpoints: `POST /api/session` (demo sign-in, see below), `GET /api/receipts`, `GET /api/receipts/:id`, `GET /api/admin/export-all` (admin).
 
 `POST /api/session` takes only an email, with no password, so it is off by default and returns 401.
-Set `FAIRSHARE_DEMO_SIGNIN=true` (as `npm run demo` does) to let seeded **member** accounts sign in by email.
+Run `npm run demo` (or set `FAIRSHARE_DEMO_SIGNIN=true`) to let seeded **member** accounts sign in by email.
 Admin accounts can never use it.
