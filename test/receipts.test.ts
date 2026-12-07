@@ -2,6 +2,8 @@ import request from 'supertest';
 import { describe, expect, it } from 'vitest';
 import { createApp } from '../src/app.js';
 
+const demoApp = () => createApp({ demoSignIn: true });
+
 async function signIn(app: ReturnType<typeof createApp>, email = 'maya@fairshare.dev') {
   const res = await request(app).post('/api/session').send({ email });
   return res.body.token as string;
@@ -14,7 +16,7 @@ describe('receipts API', () => {
   });
 
   it("lists only the signed-in user's receipts", async () => {
-    const app = createApp();
+    const app = demoApp();
     const token = await signIn(app);
     const res = await request(app).get('/api/receipts').set('Authorization', `Bearer ${token}`);
     expect(res.status).toBe(200);
@@ -22,7 +24,7 @@ describe('receipts API', () => {
   });
 
   it("hides other users' receipts", async () => {
-    const app = createApp();
+    const app = demoApp();
     const token = await signIn(app);
     const res = await request(app).get('/api/receipts/r_2001').set('Authorization', `Bearer ${token}`);
     expect(res.status).toBe(404);
